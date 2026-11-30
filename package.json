@@ -1,0 +1,105 @@
+{
+  "name": "oxview-vscode",
+  "displayName": "oxView for VS Code",
+  "description": "Visualize oxDNA/oxRNA topology, configuration and trajectory files in oxView directly inside VS Code (works with Remote-SSH).",
+  "version": "0.3.1",
+  "publisher": "dschiwietz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dschiwietz/oxview-vscode"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "oxDNA",
+    "oxRNA",
+    "oxView",
+    "DNA nanotechnology",
+    "molecular dynamics"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "oxview.open",
+        "title": "Open in oxView",
+        "category": "oxView",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "oxview.new",
+        "title": "New Empty Viewer",
+        "category": "oxView",
+        "icon": "$(add)"
+      },
+      {
+        "command": "oxview.reload",
+        "title": "Reload Files from Disk",
+        "category": "oxView",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "oxview.open",
+          "when": "explorerResourceIsFolder || resourceExtname =~ /^\\.(top|dat|conf|oxdna|oxview|pdb|cif|mmcif|unf|par|json|txt|xyz|cam|csv|idx|hb|db)$/",
+          "group": "navigation@99"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "oxview.open",
+          "when": "resourceExtname =~ /^\\.(top|dat|conf|oxdna|oxview|pdb|cif|mmcif|xyz|unf)$/"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "oxview.reload",
+          "when": "activeWebviewPanelId == 'oxview'",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "oxview.reload",
+          "when": "activeWebviewPanelId == 'oxview'"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "oxView",
+      "properties": {
+        "oxview.url": {
+          "type": "string",
+          "default": "https://sulcgroup.github.io/oxdna-viewer/",
+          "description": "URL of the oxView instance to embed. Change this if you host oxView yourself."
+        },
+        "oxview.warnFileSizeMB": {
+          "type": "number",
+          "default": 500,
+          "description": "Ask for confirmation before loading files whose total size exceeds this many megabytes."
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "oxview.files",
+          "name": "oxView",
+          "icon": "$(eye)"
+        }
+      ]
+    }
+  }
+}
